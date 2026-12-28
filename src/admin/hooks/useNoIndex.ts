@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { ADMIN_LOGIN_PATH } from "../../config/adminPaths";
 
 export function useNoIndex() {
   useEffect(() => {
