@@ -5,12 +5,13 @@ import { shrinkImage } from "../lib/shrinkImage";
 
 export function useComparisons(path: "/comparisons" | "/comparisons/all") {
   const [comparisons, setComparisons] = useState<DesignRealityComparison[]>([]);
+  const [loading, setLoading] = useState(true);
   const reload = useCallback(
-    () => api(path).then(setComparisons).catch(console.error),
+    () => api(path).then(setComparisons).catch(console.error).finally(() => setLoading(false)),
     [path],
   );
   useEffect(() => { reload(); }, [reload]);
-  return { comparisons, reload };
+  return { comparisons, reload, loading };
 }
 
 async function uploadIfNew(image: PortfolioImage) {

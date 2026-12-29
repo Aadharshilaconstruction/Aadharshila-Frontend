@@ -7,6 +7,7 @@ import AdminImageUploader from "../components/AdminImageUploader";
 import AdminModal from "../components/AdminModal";
 import StatusBadge from "../components/StatusBadge";
 import { notifyAdmin } from "../utils/adminNotifications";
+import { CardsSkeleton } from "../../components/common/Skeleton";
 
 const blankImage: PortfolioImage = { id: "", url: "", caption: "", isCover: true };
 
@@ -27,7 +28,7 @@ const emptyComparison: DesignRealityComparison = {
 const imageList = (image: PortfolioImage) => (image.url ? [image] : []);
 
 export default function AdminDesignRealityPage() {
-  const { comparisons, reload } = useComparisons("/comparisons/all");
+  const { comparisons, reload, loading } = useComparisons("/comparisons/all");
   const [editing, setEditing] = useState<DesignRealityComparison | null>(null);
   const [pendingDelete, setPendingDelete] = useState<DesignRealityComparison | null>(null);
   const [saving, setSaving] = useState(false);
@@ -81,6 +82,7 @@ export default function AdminDesignRealityPage() {
         </button>
       </div>
 
+{loading && <CardsSkeleton count={2} />}
       <section className="admin-comparison-list">
         {comparisons.map((comparison) => (
           <article className="admin-panel" key={comparison.id}>

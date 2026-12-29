@@ -4,6 +4,7 @@ import type { AdminInquiry, InquiryStatus } from "../admin/types/admin.types";
 
 export function useInquiries() {
   const [inquiries, setInquiries] = useState<AdminInquiry[]>([]);
+  const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
     try {
@@ -18,6 +19,8 @@ export function useInquiries() {
       );
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   }, []);
 
@@ -40,6 +43,7 @@ export function useInquiries() {
 
   return {
     inquiries,
+    loading,
     updateStatus: (id: string, status: InquiryStatus) =>
       change(id, { method: "PATCH", body: JSON.stringify({ status }) }),
     remove: (id: string) => change(id, { method: "DELETE" }),

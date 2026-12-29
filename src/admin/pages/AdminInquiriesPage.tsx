@@ -7,6 +7,7 @@ import type { AdminInquiry, AdminTableColumn, InquiryStatus } from "../types/adm
 import { notifyAdmin } from "../utils/adminNotifications";
 import { FaWhatsapp } from "react-icons/fa6";
 import { whatsappLink } from "../utils/whatsapp";
+import { TableSkeleton } from "../../components/common/Skeleton";
 
 const statuses: Array<"All statuses" | InquiryStatus> = [
   "All statuses",
@@ -36,7 +37,7 @@ function InquiryActions({ inquiry, onChat }: { inquiry: AdminInquiry; onChat: ()
 }
 
 export default function AdminInquiriesPage() {
-  const { inquiries, updateStatus: saveStatus, remove } = useInquiries();
+  const { inquiries, loading, updateStatus: saveStatus, remove } = useInquiries();
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<(typeof statuses)[number]>("All statuses");
   const [selected, setSelected] = useState<AdminInquiry | null>(null);
@@ -155,12 +156,16 @@ const updateStatus = async (inquiryStatus: InquiryStatus) => {
           </select>
           <span className="admin-result-count">{visible.length} inquiries</span>
         </div>
-        <AdminDataTable
-          columns={columns}
-          rows={visible}
-          emptyTitle="No matching inquiries"
-          emptyText="Try another search or status filter."
-        />
+       {loading ? (
+  <TableSkeleton rows={5} />
+) : (
+  <AdminDataTable
+    columns={columns}
+    rows={visible}
+    emptyTitle="No matching inquiries"
+    emptyText="Try another search or status filter."
+  />
+)}
       </section>
       <AdminModal
         open={selected !== null}
